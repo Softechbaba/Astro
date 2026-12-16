@@ -14,9 +14,20 @@ export function Loader({ progress, done }) {
   );
 }
 
-const LINKS = [['#about', 'About'], ['#film', 'Film'], ['#services', 'Services'], ['#ask', 'Ask the stars'], ['#tools', 'Free tools'], ['#insights', 'Insights'], ['#faq', 'FAQ']];
+const LINKS = [['#about', 'About'], ['#film', 'Film'], ['#services', 'Services'], ['#ask', 'Ask the stars'], ['#tools', 'Free tools'], ['#texts', 'Texts'], ['#faq', 'FAQ']];
 
-export function Nav({ go }) {
+const SunI = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" /></svg>;
+const MoonI = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>;
+export function ThemeToggle({ skin, setSkin }) {
+  const light = skin === 'light';
+  return (
+    <button className="theme" onClick={() => setSkin(light ? 'dark' : 'light')} aria-label={light ? 'Switch to dark theme' : 'Switch to light theme'} title={light ? 'Dark theme' : 'Light theme'}>
+      <span className={'knob' + (light ? ' on' : '')}>{light ? <SunI /> : <MoonI />}</span>
+    </button>
+  );
+}
+
+export function Nav({ go, skin, setSkin }) {
   const [solid, setSolid] = useState(false), [hide, setHide] = useState(false), [open, setOpen] = useState(false);
   useEffect(() => {
     let last = 0;
@@ -34,6 +45,7 @@ export function Nav({ go }) {
             <span><b>Suryadeo Prasad Nirala</b><small className="hi">सूर्यदेव प्रसाद निराला · Astrologer</small></span>
           </a>
           <div className="links">{LINKS.map(([h, t]) => <a key={h} href={h} onClick={click}>{t}</a>)}</div>
+          <ThemeToggle skin={skin} setSkin={setSkin} />
           <a className="btn p" href="#book" onClick={click}>Book consultation</a>
           <button className={'burger' + (open ? ' on' : '')} aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><i /><i /><i /></button>
         </nav>
@@ -55,19 +67,6 @@ export function Floating({ go }) {
       <a className="bk" href="#book" onClick={e => { e.preventDefault(); go('#book'); }}>Book a consultation</a>
     </div>
   );
-}
-
-export function Cursor() {
-  const a = useRef(), b = useRef();
-  useEffect(() => {
-    if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, raf;
-    const mv = e => { x = e.clientX; y = e.clientY; b.current.style.transform = `translate(${x}px,${y}px)`; const big = e.target.closest?.('a,button,.opt,input'); a.current.classList.toggle('big', !!big); };
-    const tick = () => { cx += (x - cx) * .16; cy += (y - cy) * .16; a.current.style.transform = `translate(${cx}px,${cy}px)`; raf = requestAnimationFrame(tick); };
-    addEventListener('pointermove', mv); tick();
-    return () => { removeEventListener('pointermove', mv); cancelAnimationFrame(raf); };
-  }, []);
-  return <><div className="cur" ref={a} aria-hidden="true" /><div className="dotc" ref={b} aria-hidden="true" /></>;
 }
 
 export function Modal({ children, onClose }) {

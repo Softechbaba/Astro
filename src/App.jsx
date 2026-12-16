@@ -3,18 +3,30 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { Cosmos } from './three/Cosmos.js';
-import { Loader, Nav, Floating, Cursor, Modal } from './components/Chrome.jsx';
-import { Hero, Marquee, About, Film, Help, Services, Why, Packages, Steps, Stories, Insights, Faq, Final, Footer } from './components/Sections.jsx';
+import { Loader, Nav, Floating, Modal } from './components/Chrome.jsx';
+import { Hero, Marquee, About, Film, Help, Services, Why, Packages, Steps, Books, Stories, Insights, Faq, Final, Footer } from './components/Sections.jsx';
 import { Quiz, Wheel, Booking, Tools } from './components/Interactive.jsx';
 import { inr } from './data.js';
 
 gsap.registerPlugin(ScrollTrigger);
+const initSkin = () => {
+  try { const v = localStorage.getItem('spn-skin'); if (v === 'light' || v === 'dark') return v; } catch (e) { /* storage blocked */ }
+  const t = document.documentElement.getAttribute('data-theme');
+  if (t === 'light' || t === 'dark') return t;
+  return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+};
 const RM = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export default function App() {
   const canvas = useRef(), lenis = useRef(), cosmos = useRef();
   const [prog, setProg] = useState(0), [ready, setReady] = useState(false);
   const [pk, setPk] = useState('personal'), [booked, setBooked] = useState(null);
+  const [skin, setSkin] = useState(initSkin);
+  useEffect(() => {
+    document.documentElement.dataset.skin = skin;
+    try { localStorage.setItem('spn-skin', skin); } catch (e) { /* storage blocked */ }
+    cosmos.current?.setSkin?.(skin);
+  }, [skin]);
 
   const go = useCallback(h => {
     const el = h === '#home' ? document.body : document.querySelector(h);
@@ -28,7 +40,7 @@ export default function App() {
   useEffect(() => {
     let c;
     try {
-      c = cosmos.current = new Cosmos(canvas.current, { reduced: RM, onProgress: p => setProg(p) });
+      c = cosmos.current = new Cosmos(canvas.current, { reduced: RM, skin: document.documentElement.dataset.skin, onProgress: p => setProg(p) });
       c.init().catch(e => { console.error(e); setProg(1); });
     } catch (e) { console.error(e); setProg(1); }
     const fallback = setTimeout(() => setProg(1), 9000);
@@ -62,11 +74,12 @@ export default function App() {
         gsap.from(el, { y: 50, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
       });
       gsap.utils.toArray('[data-rvg]').forEach(g => {
-        gsap.from(g.children, { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .09, scrollTrigger: { trigger: g, start: 'top 90%', once: true } });
+        const st = { trigger: g, start: 'top 90%', once: true };
+        gsap.from(g, { y: 50, duration: 1.2, ease: 'expo.out', scrollTrigger: st });
+        gsap.from(g.children, { opacity: 0, duration: 1, ease: 'power2.out', stagger: .08, clearProps: 'opacity', scrollTrigger: st });
       });
-      gsap.utils.toArray('.qimg img, .sunw, .port .face').forEach(el => gsap.to(el, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: el, scrub: 1 } }));
-      gsap.utils.toArray('[data-draw]').forEach(p => { const L = p.getTotalLength(); gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: p.closest('section'), start: 'top 70%', end: 'center 50%', scrub: 1 } }); });
-      gsap.fromTo('.film', { scale: .9, borderRadius: 48 }, { scale: 1, borderRadius: 28, ease: 'none', scrollTrigger: { trigger: '.film', start: 'top 95%', end: 'top 35%', scrub: 1 } });
+      gsap.utils.toArray('.qimg img, .collage .sub, .arch img').forEach(el => gsap.to(el, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: el, scrub: 1 } }));
+            gsap.fromTo('.film', { scale: .9, borderRadius: 48 }, { scale: 1, borderRadius: 28, ease: 'none', scrollTrigger: { trigger: '.film', start: 'top 95%', end: 'top 35%', scrub: 1 } });
       gsap.to('.marq > div', { xPercent: -8, ease: 'none', scrollTrigger: { trigger: '.marq', scrub: 1 } });
       // magnetic primary buttons
       if (matchMedia('(pointer:fine)').matches) gsap.utils.toArray('.btn.p, .btn.r').forEach(b => {
@@ -85,7 +98,7 @@ export default function App() {
       <div className="veil" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
       <Loader progress={prog} done={ready} />
-      <Nav go={go} />
+      <Nav go={go} skin={skin} setSkin={setSkin} />
       <main>
         <Hero go={go} />
         <Marquee />
@@ -98,6 +111,7 @@ export default function App() {
         <Wheel go={go} />
         <Packages choose={choose} />
         <Steps go={go} />
+        <Books />
         <Booking pk={pk} setPk={setPk} onBooked={setBooked} />
         <Tools />
         <Stories />
@@ -107,7 +121,6 @@ export default function App() {
       </main>
       <Footer go={go} />
       <Floating go={go} />
-      <Cursor />
       {booked && (
         <Modal onClose={() => setBooked(null)}>
           <h3 style={{ fontSize: 28, color: 'var(--gold)' }}>Booking request ready</h3>

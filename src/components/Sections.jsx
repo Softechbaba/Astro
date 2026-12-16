@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { SIGNS, V, SERVICES, HELP, PILLARS, PKG, STEPS, FAQ, POSTS, inr, M } from '../data.js';
+import { SIGNS, V, SERVICES, HELP, PILLARS, PKG, STEPS, FAQ, POSTS, BOOKS, TESTIMONIALS, inr, M } from '../data.js';
 
 const Kick = ({ children }) => <div className="kick" data-rv>{children}</div>;
 
@@ -49,27 +49,13 @@ export function Marquee() {
 }
 
 export function About({ go }) {
-  const petals = Array.from({ length: 36 }, (_, i) => i * 10);
   return (
     <section className="band" id="about">
       <div className="in about">
-        <div className="port" data-rv data-orb="moon" data-side="-1">
-          <svg className="m1" viewBox="0 0 520 520" aria-hidden="true">
-            <circle cx="260" cy="260" r="252" fill="none" stroke="#f2c96d" strokeOpacity=".45" strokeDasharray="1 7" strokeWidth="3" />
-            {petals.map(a => <path key={a} transform={`rotate(${a} 260 260)`} d="M260 14c9 13 9 26 0 38c-9-12-9-25 0-38z" fill="#f2c96d" opacity=".5" />)}
-          </svg>
-          <svg className="m2" viewBox="0 0 520 520" aria-hidden="true">
-            <circle cx="260" cy="260" r="206" fill="none" stroke="#ff6f7d" strokeOpacity=".45" />
-            {SIGNS.map((s, i) => { const a = (i * 30 - 90) * Math.PI / 180; return <text key={i} x={260 + Math.cos(a) * 228} y={268 + Math.sin(a) * 228} textAnchor="middle" fontSize="22" fill="#ffc2b0" style={{ fontFamily: 'var(--sym)' }}>{s.g}{V}</text>; })}
-          </svg>
-          <div className="face">
-            <img src={M('nebula-2-m.webp')} alt="" />
-            <svg viewBox="0 0 300 300" aria-hidden="true"><defs><linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe2a0" /><stop offset="1" stopColor="#9a6418" /></linearGradient></defs>
-              <circle cx="150" cy="95" r="70" fill="#f2c96d" opacity=".12" />
-              <path d="M150 60c-26 0-44 21-44 48 0 18 8 34 21 42l-4 16c-40 8-70 30-79 72h212c-9-42-39-64-79-72l-4-16c13-8 21-24 21-42 0-27-18-48-44-48z" fill="url(#sil)" opacity=".9" />
-              <path d="M144 84h12v5h-12zM148 76h4v20h-4z" fill="#ff6f7d" /></svg>
-          </div>
-          <div className="tag glass">Professional portrait goes here</div>
+        <div className="collage" data-rv data-orb="moon" data-side="-1">
+          <figure className="ph main"><img src={M('ph-desk.webp')} alt="An astrologer's desk with a hand-drawn Janam Kundli, a brass astrolabe and a diya" /></figure>
+          <figure className="ph sub"><img src={M('ph-books-s.webp')} alt="Classical Sanskrit astrology texts and a palm-leaf manuscript" loading="lazy" /></figure>
+          <div className="tag glass"><b>Portrait coming soon</b><span>Professional photograph of Suryadeo Prasad Nirala</span></div>
         </div>
         <div>
           <Kick>Meet your astrologer</Kick>
@@ -123,10 +109,7 @@ export function Help() {
         <h2 data-rv>One consultation. A clearer view of your questions.</h2>
         <div className="orbit">
           <div className="col" data-rvg style={{ textAlign: 'left' }}>{HELP.slice(0, 2).map((h, i) => card(h, i))}</div>
-          <div className="sunw" data-rv aria-hidden="true">
-            <div className="orb"><i /></div><div className="orb2"><i /></div>
-            <img className="sun" src={M('sun.webp')} alt="" />
-          </div>
+          <figure className="arch" data-rv><img src={M('ph-chart.webp')} alt="A hand drawing a North Indian Kundli chart beside a panchang" loading="lazy" /></figure>
           <div className="col" data-rvg style={{ textAlign: 'left' }}>{HELP.slice(2).map((h, i) => card(h, i + 2))}</div>
         </div>
       </div>
@@ -135,7 +118,7 @@ export function Help() {
 }
 
 export function Services({ choose }) {
-  const tilt = e => { const c = e.currentTarget, r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; c.style.transform = `perspective(900px) rotateY(${(x - .5) * 12}deg) rotateX(${(.5 - y) * 12}deg)`; c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%'); };
+  const tilt = e => { if (e.pointerType !== 'mouse') return; const c = e.currentTarget, r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; c.style.transform = `perspective(900px) rotateY(${(x - .5) * 8}deg) rotateX(${(.5 - y) * 8}deg)`; };
   return (
     <section className="band" id="services">
       <div className="in" data-orb="saturn" data-side="1">
@@ -144,15 +127,15 @@ export function Services({ choose }) {
           <h2 data-rv>Choose the guidance you are looking for</h2>
         </div>
         <div className="svcs" data-rvg>
-          {SERVICES.map(([img, gr, t, d, pk]) => (
+          {SERVICES.map(([ph, pl, gr, t, d, pk]) => (
             <div className="svc glass" key={t} onPointerMove={tilt} onPointerLeave={e => (e.currentTarget.style.transform = '')}>
-              <div className="pimg"><img src={M(img + '.webp')} alt="" loading="lazy" /></div>
-              <span className="gr">{gr}</span>
-              <h3>{t}</h3><p>{d}</p>
-              <button className="btn g" onClick={() => choose(pk)}>View details and book</button>
+              <div className="sph"><img src={M('ph-' + ph + '-s.webp')} alt="" loading="lazy" /><img className="badge-pl" src={M(pl + '.webp')} alt="" loading="lazy" /></div>
+              <div className="sbody"><span className="gr">{gr}</span><h3>{t}</h3><p>{d}</p>
+              <button className="btn g" onClick={() => choose(pk)}>View details and book</button></div>
             </div>
           ))}
         </div>
+        <div className="swipe">Swipe for all eight services</div>
       </div>
     </section>
   );
@@ -191,6 +174,7 @@ export function Packages({ choose }) {
             </div>
           ))}
         </div>
+        <div className="swipe">Swipe to compare packages</div>
         <p className="note center" style={{ marginTop: 30 }}>Suggested launch prices, to be finalised with the client's current offline fees.</p>
       </div>
     </section>
@@ -199,35 +183,74 @@ export function Packages({ choose }) {
 
 export function Steps({ go }) {
   return (
-    <section className="band center" id="how">
-      <div className="in">
-        <Kick>How online consultation works</Kick>
-        <h2 data-rv>Your consultation is four steps away.</h2>
-        <div className="steps">
-          <svg className="path" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sp" x1="0" x2="1"><stop offset="0" stopColor="#f2c96d" stopOpacity="0" /><stop offset=".2" stopColor="#f2c96d" /><stop offset=".8" stopColor="#ff6f7d" /><stop offset="1" stopColor="#ff6f7d" stopOpacity="0" /></linearGradient></defs><path data-draw d="M120 10 C 300 -6, 400 26, 500 10 S 760 -6, 880 10" fill="none" stroke="url(#sp)" strokeWidth="2" /></svg>
-          {STEPS.map((s, i) => <div className="st" key={i} data-rv><div className="n">{i + 1}</div><h3>{s[0]}</h3><p>{s[1]}</p></div>)}
+    <section className="band" id="how">
+      <div className="in howw">
+        <figure className="ph how-ph" data-rv><img src={M('ph-online.webp')} alt="A client taking an online astrology consultation on a laptop at home" loading="lazy" /></figure>
+        <div>
+          <Kick>How online consultation works</Kick>
+          <h2 data-rv>Your consultation is four steps away.</h2>
+          <ol className="steps" data-rvg>{STEPS.map((s, i) => <li className="st" key={i}><div className="n">{i + 1}</div><div><h3>{s[0]}</h3><p>{s[1]}</p></div></li>)}</ol>
+          <a className="btn r" href="#book" onClick={e => { e.preventDefault(); go('#book'); }} style={{ marginTop: 26 }} data-rv>Book your first consultation</a>
         </div>
-        <a className="btn r" href="#book" onClick={e => { e.preventDefault(); go('#book'); }} style={{ marginTop: 50 }} data-rv>Book your first consultation</a>
+      </div>
+    </section>
+  );
+}
+
+export function Books() {
+  const [o, setO] = useState(0);
+  return (
+    <section className="band" id="texts">
+      <div className="in books">
+        <div>
+          <Kick>The classical texts</Kick>
+          <h2 data-rv>Rooted in the great books of Jyotish.</h2>
+          <p className="lead" data-rv>Vedic astrology rests on a library written over two thousand years. These are some of the classical works the tradition is built on. Tap a spine to read about it.</p>
+          <div className="shelf" data-rv role="tablist" aria-label="Classical texts">
+            {BOOKS.map((b, i) => (
+              <button key={b[0]} role="tab" aria-selected={o === i} className={'spine' + (o === i ? ' on' : '')} style={{ '--c': b[3] }} onClick={() => setO(i)}>
+                <span className="hi">{b[4]}</span>
+              </button>
+            ))}
+          </div>
+          <div className="bookinfo glass" aria-live="polite">
+            <div className="fade" key={o}><small>{BOOKS[o][1]}</small><h3>{BOOKS[o][0]}</h3><p>{BOOKS[o][2]}</p></div>
+          </div>
+        </div>
+        <figure className="ph books-ph" data-rv><img src={M('ph-books.webp')} alt="Leather-bound Sanskrit astrology books, a palm-leaf manuscript and a diya" loading="lazy" /></figure>
       </div>
     </section>
   );
 }
 
 export function Stories() {
+  const ref = useRef(); const [i, setI] = useState(0);
+  const to = k => { const n = (k + TESTIMONIALS.length) % TESTIMONIALS.length; setI(n); const el = ref.current?.children[n]; el && ref.current.scrollTo({ left: el.offsetLeft - ref.current.offsetLeft, behavior: 'smooth' }); };
+  const onScroll = () => { const r = ref.current; if (!r) return; const w = r.children[0]?.offsetWidth || 1; setI(Math.round(r.scrollLeft / (w + 20))); };
   return (
-    <section className="band center" id="stories">
+    <section className="band" id="stories">
       <div className="in">
-        <Kick>What our clients say</Kick>
-        <h2 data-rv>Experiences that build trust.</h2>
-        <p className="lead" data-rv>Real words from individuals and families who have consulted Suryadeo Prasad Nirala, shared with their permission.</p>
-        <div className="tst glass" data-rv>
-          <div className="q">“</div>
-          <p>This space is reserved for a real client's words. Each story will carry the client's approved name, city and the service they took.</p>
-          <div className="av">?</div>
-          <div style={{ fontWeight: 500 }}>Client name · City</div>
-          <div className="note">Service availed</div>
+        <div className="center">
+          <Kick>What our clients say</Kick>
+          <h2 data-rv>Experiences that build trust.</h2>
+          <p className="lead" data-rv>How clients describe their consultations. Real reviews, shared with permission, will appear here at launch.</p>
+          <p className="sample-note" data-rv>Sample testimonials for layout only. Replace with genuine client reviews before going live.</p>
         </div>
-        <p className="note" style={{ marginTop: 18 }}>Only genuine, permission-based testimonials will be published here.</p>
+        <div className="tcar" ref={ref} onScroll={onScroll} tabIndex={0} aria-label="Testimonials" onKeyDown={e => { if (e.key === 'ArrowRight') to(i + 1); if (e.key === 'ArrowLeft') to(i - 1); }}>
+          {TESTIMONIALS.map(([n, c, sv, q]) => (
+            <figure className="tcard glass" key={n}>
+              <span className="smp">Sample</span>
+              <div className="stars" aria-label="5 out of 5">★★★★★</div>
+              <blockquote>“{q}”</blockquote>
+              <figcaption><span className="av">{n.replace(/[ .]/g, '')}</span><span><b>{n}, {c}</b><small>{sv}</small></span></figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="tnav">
+          <button className="btn g" onClick={() => to(i - 1)} aria-label="Previous testimonial">←</button>
+          <div className="dots">{TESTIMONIALS.map((_, k) => <i key={k} className={k === i ? 'on' : ''} />)}</div>
+          <button className="btn g" onClick={() => to(i + 1)} aria-label="Next testimonial">→</button>
+        </div>
       </div>
     </section>
   );
@@ -240,13 +263,14 @@ export function Insights() {
         <Kick>Astrology insights</Kick>
         <h2 data-rv>Learn. Explore. Understand.</h2>
         <div className="posts" data-rvg>
-          {POSTS.map(([pl, bg, cat, t, rt]) => (
+          {POSTS.map(([ph, cat, t, rt]) => (
             <a className="post glass" href="#insights" key={t} onClick={e => e.preventDefault()}>
-              <div className="art"><img className="bg" src={M(bg + '-m.webp')} alt="" loading="lazy" /><img className="pl" src={M(pl + '.webp')} alt="" loading="lazy" /></div>
+              <div className="art"><img className="bg" src={M('ph-' + ph + '-s.webp')} alt="" loading="lazy" /></div>
               <div className="tx"><small>{cat} · {rt}</small><h3>{t}</h3><span className="rd">Read article</span></div>
             </a>
           ))}
         </div>
+        <div className="swipe">Swipe for more articles</div>
       </div>
     </section>
   );
@@ -276,7 +300,7 @@ export function Final({ go }) {
   return (
     <section className="band" id="contact">
       <div className="in final" data-orb="venus" data-side="-1">
-        <img className="ab" src={M('astrolabe.webp')} alt="" aria-hidden="true" />
+        <img className="fbg" src={M('ph-temple.webp')} alt="" aria-hidden="true" loading="lazy" />
         <div className="in2">
           <Kick>Begin today</Kick>
           <h2 data-rv>One conversation can bring a new perspective.</h2>

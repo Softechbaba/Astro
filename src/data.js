@@ -29,14 +29,14 @@ export const PKG = [
 ];
 
 export const SERVICES = [
-  ['sun', 'Surya', 'Personal horoscope consultation', 'Individual birth-chart interpretation and guidance for the questions on your mind.', 'personal'],
-  ['saturn', 'Shani', 'Career astrology', 'Career direction, professional phases and the timing of important moves.', 'personal'],
-  ['neptune', 'Budh', 'Business astrology', 'Astrological perspectives on ventures, partnerships and financial decisions.', 'personal'],
-  ['venus', 'Shukra', 'Marriage and Kundli matching', 'Horoscope compatibility, guna milan and marriage-related analysis.', 'match'],
-  ['astrolabe', 'Kundli', 'Birth chart analysis', 'A detailed reading of your Janam Kundli, house by house.', 'detailed'],
-  ['jupiter', 'Guru', 'Annual horoscope', 'A year-ahead overview of the themes your chart highlights.', 'detailed'],
-  ['moon', 'Chandra', 'Muhurat consultation', 'Guidance on auspicious timings for ceremonies, launches and moves.', 'quick'],
-  ['mars', 'Mangal', 'Gemstone and remedies', 'Traditional perspectives on gemstones and remedies, explained transparently.', 'quick'],
+  ['desk', 'sun', 'Surya', 'Personal horoscope consultation', 'Individual birth-chart interpretation and guidance for the questions on your mind.', 'personal'],
+  ['online', 'saturn', 'Shani', 'Career astrology', 'Career direction, professional phases and the timing of important moves.', 'personal'],
+  ['jantar', 'neptune', 'Budh', 'Business astrology', 'Astrological perspectives on ventures, partnerships and financial decisions.', 'personal'],
+  ['wedding', 'venus', 'Shukra', 'Marriage and Kundli matching', 'Horoscope compatibility, guna milan and marriage-related analysis.', 'match'],
+  ['chart', 'astrolabe', 'Kundli', 'Birth chart analysis', 'A detailed reading of your Janam Kundli, house by house.', 'detailed'],
+  ['books', 'jupiter', 'Guru', 'Annual horoscope', 'A year-ahead overview of the themes your chart highlights.', 'detailed'],
+  ['panchang', 'moon', 'Chandra', 'Muhurat consultation', 'Guidance on auspicious timings for ceremonies, launches and moves.', 'quick'],
+  ['gems', 'mars', 'Mangal', 'Gemstone and remedies', 'Traditional perspectives on gemstones and remedies, explained transparently.', 'quick'],
 ];
 
 export const HELP = [
@@ -72,12 +72,29 @@ export const FAQ = [
 ];
 
 export const POSTS = [
-  ['astrolabe', 'nebula-1', 'Basics', 'What is a Janam Kundli and how is it prepared?', '6 min read'],
-  ['saturn', 'nebula-2', 'Foundations', 'Understanding the 12 houses in Vedic astrology', '8 min read'],
-  ['mars', 'nebula-3', 'Doshas', 'What is Mangal Dosha?', '5 min read'],
-  ['venus', 'nebula-2', 'Marriage', 'How does Kundli matching work?', '7 min read'],
-  ['sun', 'nebula-1', 'Ascendant', 'What is your Ascendant, or Lagna?', '5 min read'],
-  ['moon', 'nebula-3', 'Birth details', 'Why your birth time matters so much', '4 min read'],
+  ['desk', 'Basics', 'What is a Janam Kundli and how is it prepared?', '6 min read'],
+  ['chart', 'Foundations', 'Understanding the 12 houses in Vedic astrology', '8 min read'],
+  ['gems', 'Doshas', 'What is Mangal Dosha?', '5 min read'],
+  ['wedding', 'Marriage', 'How does Kundli matching work?', '7 min read'],
+  ['jantar', 'Ascendant', 'What is your Ascendant, or Lagna?', '5 min read'],
+  ['panchang', 'Birth details', 'Why your birth time matters so much', '4 min read'],
+];
+
+export const BOOKS = [
+  ['Brihat Parashara Hora Shastra', 'Attributed to Sage Parashara', 'The foundational text of Vedic astrology: houses, yogas and the Vimshottari dasha system.', '#6e1a2b', 'बृहत् पाराशर होरा शास्त्र'],
+  ['Brihat Jataka', 'Varahamihira, 6th century', 'A classic, concise treatise on natal astrology by the great astronomer of Ujjain.', '#1f2a6b', 'बृहज्जातक'],
+  ['Saravali', 'Kalyana Varma, c. 10th century', 'A wide-ranging work on planetary combinations and their results.', '#1d5a4a', 'सारावली'],
+  ['Phaladeepika', 'Mantreswara', 'A South Indian classic on the effects of planets, houses and yogas.', '#5a2a7a', 'फलदीपिका'],
+  ['Jataka Parijata', 'Vaidyanatha Dikshita, c. 15th century', 'A detailed reference on horoscopy drawn from earlier masters.', '#7a4a12', 'जातक पारिजात'],
+  ['Muhurta Chintamani', 'Rama Daivajna, c. 1600', 'The standard work on choosing auspicious timings, or muhurta.', '#2b4f7a', 'मुहूर्त चिन्तामणि'],
+];
+
+export const TESTIMONIALS = [
+  ['A. S.', 'Patna', 'Career astrology', 'The consultation was calm and unhurried. He listened first, then walked me through my chart and the timing of my next move in plain language.'],
+  ['R. K.', 'Delhi', 'Marriage and Kundli matching', 'We booked a compatibility session before our engagement. Every question from both families was answered patiently, with no pressure at all.'],
+  ['P. M.', 'Bengaluru', 'Personal horoscope consultation', 'Booking online from another city was simple, and the video call felt as personal as sitting in his chamber.'],
+  ['S. D.', 'Kolkata', 'Muhurat consultation', 'He helped us choose a date for opening our shop and explained the reasoning behind it, which we really appreciated.'],
+  ['N. V.', 'Pune', 'Birth chart analysis', 'A thoughtful, detailed reading. I came away with clarity rather than fear, which is exactly what I was hoping for.'],
 ];
 
 export const NUM = {

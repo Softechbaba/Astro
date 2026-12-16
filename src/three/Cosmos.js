@@ -27,10 +27,12 @@ function glowTexture(stops) {
  * drifting with depth parallax as the page scrolls.
  */
 export class Cosmos {
-  constructor(canvas, { onProgress, reduced } = {}) {
+  constructor(canvas, { onProgress, reduced, skin } = {}) {
+    this.skin = skin || 'dark';
     this.canvas = canvas; this.reduced = reduced; this.onProgress = onProgress || (() => {});
     this.mobile = matchMedia('(max-width: 820px)').matches;
-    const ren = this.ren = new THREE.WebGLRenderer({ canvas, antialias: !this.mobile, powerPreference: 'high-performance' });
+    const ren = this.ren = new THREE.WebGLRenderer({ canvas, antialias: !this.mobile, alpha: true, powerPreference: 'high-performance' });
+    ren.setClearColor(0x000000, 0);
     ren.setPixelRatio(Math.min(devicePixelRatio, this.mobile ? 1.5 : 1.75));
     ren.toneMapping = THREE.ACESFilmicToneMapping; ren.toneMappingExposure = 1.05; ren.outputColorSpace = THREE.SRGBColorSpace;
     this.scene = new THREE.Scene();
@@ -124,6 +126,7 @@ export class Cosmos {
     this.onVis = () => { this.running = !document.hidden; if (this.running) this.loop(); };
     document.addEventListener('visibilitychange', this.onVis);
     this.resize();
+    this.setSkin(this.skin);
     this.onProgress(1);
     this.loop();
   }
@@ -151,6 +154,16 @@ export class Cosmos {
     this.measure();
   }
 
+  setSkin(skin) {
+    this.skin = skin; const dark = skin !== 'light';
+    if (!this.bg) return;
+    this.bg.visible = dark; this.stars.forEach(s => (s.visible = dark));
+    this.shoot?.forEach(o => (o.s.visible = false));
+    this.halo.material.opacity = dark ? 1 : .55;
+    this.ren.toneMappingExposure = dark ? 1.05 : 1.15;
+    if (!this.running || this.reduced) this.frame();
+  }
+
   setScroll(y) { this.scrollY = y; }
 
   loop() {
@@ -175,7 +188,7 @@ export class Cosmos {
       if (o.kind === 'astro') wx = this.mobile ? 0 : halfW * .5;
       else wx = o.side * (this.mobile ? halfW * 1.05 : halfW * .93);
       o.obj.position.set(wx, wy, o.depth);
-      o.obj.visible = Math.abs(wy) < halfW * 3 + 12;
+      o.obj.visible = Math.abs(wy) < halfW * 3 + 12 && (o.kind === 'astro' || this.skin !== 'light');
       if (o.kind === 'planet' && !this.reduced) { (o.obj.userData.body || o.obj).rotation.y += dt * o.spin; }
     }
 
@@ -199,7 +212,7 @@ export class Cosmos {
     });
     this.bg.position.x = cam.position.x * .9; this.bg.position.y = cam.position.y * .9 + sy * this.k * .02;
 
-    if (!this.reduced) for (const o of this.shoot) {
+    if (!this.reduced && this.skin !== 'light') for (const o of this.shoot) {
       o.t += dt;
       if (o.t > 0 && o.t < 1) {
         if (!o.p) { o.p = new THREE.Vector3((Math.random() - .1) * 30, 4 + Math.random() * 6, -20); o.v = new THREE.Vector3(-18 - Math.random() * 10, -7 - Math.random() * 5, 0); }
@@ -208,7 +221,7 @@ export class Cosmos {
       } else if (o.t >= 1) { o.t = -5 - Math.random() * 9; o.p = null; o.s.visible = false; }
     }
 
-    if (this.composer) this.composer.render(); else this.ren.render(this.scene, cam);
+    if (this.composer && this.skin !== 'light') this.composer.render(); else this.ren.render(this.scene, cam);
   }
 
   dispose() {
