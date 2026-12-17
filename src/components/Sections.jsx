@@ -53,9 +53,9 @@ export function About({ go }) {
     <section className="band" id="about">
       <div className="in about">
         <div className="collage" data-rv data-orb="moon" data-side="-1">
-          <figure className="ph main"><img src={M('ph-desk.webp')} alt="An astrologer's desk with a hand-drawn Janam Kundli, a brass astrolabe and a diya" /></figure>
-          <figure className="ph sub"><img src={M('ph-books-s.webp')} alt="Classical Sanskrit astrology texts and a palm-leaf manuscript" loading="lazy" /></figure>
-          <div className="tag glass"><b>Portrait coming soon</b><span>Professional photograph of Suryadeo Prasad Nirala</span></div>
+          <figure className="ph main portrait"><img src={M('nirala.webp')} alt="Portrait of astrologer Suryadeo Prasad Nirala" /></figure>
+          <figure className="ph sub"><img src={M('ph-desk-s.webp')} alt="An astrologer's desk with a hand-drawn Janam Kundli, a brass astrolabe and a diya" loading="lazy" /></figure>
+          <div className="tag glass"><b>Suryadeo Prasad Nirala</b><span>Astrologer, double master's degree holder</span></div>
         </div>
         <div>
           <Kick>Meet your astrologer</Kick>
